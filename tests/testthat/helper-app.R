@@ -100,6 +100,12 @@ expect_schema_1_0 <- function(json) {
       testthat::expect_true(
         length(pt) == 2 && is.integer(pt[[1]]) && is.integer(pt[[2]])
       )
+      testthat::expect_true(
+        pt[[1]] >= 0 &&
+          pt[[1]] <= x$width &&
+          pt[[2]] >= 0 &&
+          pt[[2]] <= x$height
+      )
     }
   }
   invisible(x)

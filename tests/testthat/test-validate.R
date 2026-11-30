@@ -45,8 +45,17 @@ test_that("each stroke rule rejects bad input", {
   expect_invalid(raw_stroke(points = list()), "'points'")
   expect_invalid(raw_stroke(points = list(list(1L, 2L, 3L))), "'points'")
   expect_invalid(raw_stroke(points = list(list(1.5, 2L))), "'points'")
-  expect_invalid(raw_stroke(points = list(list(100L, 2L))), "outside")
+  # Points on the edge (x == width, y == height) are allowed
+  edge <- pd_validate_strokes(
+    list(raw_stroke(points = list(list(0L, 0L), list(100L, 200L)))),
+    100,
+    200
+  )
+  expect_identical(edge[[1]]$points, list(c(0L, 0L), c(100L, 200L)))
+  expect_invalid(raw_stroke(points = list(list(101L, 2L))), "outside")
+  expect_invalid(raw_stroke(points = list(list(2L, 201L))), "outside")
   expect_invalid(raw_stroke(points = list(list(-1L, 2L))), "outside")
+  expect_invalid(raw_stroke(points = list(list(2L, -1L))), "outside")
   expect_invalid(raw_stroke(p = list(list(1L, 2L)), points = NULL), "'points'")
   expect_invalid(list(1, 2), "not an object")
 })

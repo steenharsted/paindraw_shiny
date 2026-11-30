@@ -143,8 +143,9 @@ pd_validate_strokes <- function(
         bad("points")
       }
       xy <- as.integer(c(xy[[1]], xy[[2]]))
-      # The schema allows points outside the canvas; our canvas never makes them
-      if (xy[1] < 0 || xy[2] < 0 || xy[1] >= w || xy[2] >= h) {
+      # Schema 1.0: 0 <= x <= width, 0 <= y <= height (upper bound inclusive;
+      # JSON Schema can't express it, so the writer checks it)
+      if (xy[1] < 0 || xy[2] < 0 || xy[1] > w || xy[2] > h) {
         pd_abort("stroke ", i, ": point outside the canvas.")
       }
       xy

@@ -120,8 +120,13 @@
   function onMove(pad, e) {
     if (!pad.current || e.pointerId !== pad.pointerId) return;
     const pt = canvasPoint(pad, e);
-    if (inside(pad, pt)) addPoint(pad, pt.x, pt.y); // points outside are dropped
+    addPoint(pad, clampX(pad, pt.x), clampY(pad, pt.y));
   }
+
+  // Schema 1.0 requires 0 <= x <= width and 0 <= y <= height. A stroke that
+  // leaves the canvas is recorded (and painted) on its edge, as in paindrawEM.
+  function clampX(pad, x) { return Math.min(Math.max(0, x), pad.canvas.width); }
+  function clampY(pad, y) { return Math.min(Math.max(0, y), pad.canvas.height); }
 
   function onUp(pad, e) {
     if (!pad.current || e.pointerId !== pad.pointerId) return;
